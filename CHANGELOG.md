@@ -1,5 +1,37 @@
 # Changelong 
 
+## 0.15.5
+
+### Bug Fixes 🐛
+
+#### Deps
+
+- Bump Node to 24.22.3 by @oioki and @claude in [#270](https://github.com/getsentry/chartcuterie/pull/270)
+- Pin Node to 24.22.1 for CVE-2026-111497 by @oioki and @claude in [#265](https://github.com/getsentry/chartcuterie/pull/265)
+
+### Internal Changes 🔧
+
+#### Deps
+
+- Bump Sentry JavaScript SDK to 11.23.0 by @sentry-junior in [#262](https://github.com/getsentry/chartcuterie/pull/262)
+- Bump body-parser from 2.3.0 to 2.4.0 by @dependabot in [#268](https://github.com/getsentry/chartcuterie/pull/268)
+- Bump brace-expansion from 2.1.4 to 2.1.7 by @dependabot in [#264](https://github.com/getsentry/chartcuterie/pull/264)
+- Bump joi from 17.13.6 to 17.13.8 by @dependabot in [#266](https://github.com/getsentry/chartcuterie/pull/266)
+- Bump proxy-addr from 2.0.7 to 2.0.8 by @dependabot in [#267](https://github.com/getsentry/chartcuterie/pull/267)
+
+#### Gocd
+
+- Make App credentials available to image deploy jobs by @joshuarli in [#263](https://github.com/getsentry/chartcuterie/pull/263)
+- Bump gocd-jsonnet to v3.0.10, dropping the us2 pipeline by @chazdnato in [#261](https://github.com/getsentry/chartcuterie/pull/261)
+
+#### Other
+
+- (release) Bump craft to 3.9.0 and update config by @BYK with @sentry-junior in [#269](https://github.com/getsentry/chartcuterie/pull/269)
+
+### Other
+
+- gocd: deploy chartcuterie s4s2 through argocd by @tnt-sentry in [#274](https://github.com/getsentry/chartcuterie/pull/274)
+
 ## 0.15.4
 
 ### Internal Changes 🔧
