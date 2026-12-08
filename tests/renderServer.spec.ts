@@ -4,6 +4,10 @@ import {ConfigService} from 'app/config';
 import {renderServer} from 'app/renderServer';
 import {RenderData} from 'app/types';
 
+function readPngSize(png: Buffer) {
+  return {width: png.readUInt32BE(16), height: png.readUInt32BE(20)};
+}
+
 describe('renderServer', () => {
   describe('POST /render', () => {
     const config = new ConfigService('./example');
@@ -60,6 +64,32 @@ describe('renderServer', () => {
       const resp = await supertest(app).post('/render').send(renderData);
 
       expect(resp.status).toBe(200);
+      expect(resp.body).toMatchImageSnapshot();
+    });
+
+    it('draws the image at the device pixel ratio of the style', async () => {
+      const sharpConfig = new ConfigService('./example');
+
+      sharpConfig.setVersion('1.0-test');
+      sharpConfig.setRenderStyle('dayChart', {
+        ...config.getConfig('dayChart')!,
+        devicePixelRatio: 2,
+      });
+
+      const renderData: RenderData = {
+        requestId: 'some-id',
+        style: 'dayChart',
+        data: {
+          type: 'line',
+          data: [0, 5, 30],
+        },
+      };
+
+      const app = renderServer(sharpConfig);
+      const resp = await supertest(app).post('/render').send(renderData);
+
+      expect(resp.status).toBe(200);
+      expect(readPngSize(resp.body)).toEqual({width: 800, height: 500});
       expect(resp.body).toMatchImageSnapshot();
     });
 

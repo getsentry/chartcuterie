@@ -31,7 +31,12 @@ echarts.setPlatformAPI({
  * Renders a single chart
  */
 export function renderSync(style: RenderDescriptor, data: any) {
-  const canvas = createCanvas(style.width, style.height);
+  const devicePixelRatio = style.devicePixelRatio ?? 1;
+
+  const canvas = createCanvas(
+    style.width * devicePixelRatio,
+    style.height * devicePixelRatio
+  );
 
   // Get options object before echarts.init to ensure options can be created
   const options = style.getOption(data);
@@ -40,6 +45,7 @@ export function renderSync(style: RenderDescriptor, data: any) {
     renderer: 'canvas',
     width: style.width,
     height: style.height,
+    devicePixelRatio, // useful for higher resolution images
   });
 
   // `series` may be a single series or an array of them.

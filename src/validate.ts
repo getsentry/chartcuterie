@@ -1,4 +1,5 @@
 import Joi from 'joi';
+import {types} from 'node:util';
 
 import {ConfigService} from './config';
 import {ChartcuterieConfig, RenderData} from './types';
@@ -17,6 +18,11 @@ const renderType = Joi.object({
   getOption: Joi.function()
     .description('Transforms a series into a valid Echarts option object')
     .required(),
+
+  devicePixelRatio: Joi.number()
+    .integer()
+    .min(1)
+    .description('How many image pixels to draw for each pixel of width and height'),
 });
 
 const renderConfigSchema = Joi.object().pattern(Joi.string(), renderType);
@@ -28,10 +34,24 @@ const configSchema = Joi.object({
 });
 
 /**
+ * Since renderConfig is a Map, we must convert it to a plain JS object for validation
+ */
+function convertRenderConfigToObject(config: any) {
+  if (!types.isMap(config?.renderConfig)) {
+    return config;
+  }
+
+  return {...config, renderConfig: Object.fromEntries(config.renderConfig)};
+}
+
+/**
  * Validate a style config object
  */
 export function validateConfig(config: any) {
-  const {error} = configSchema.validate(config);
+  const configToValidate = convertRenderConfigToObject(config);
+
+  const {error} = configSchema.validate(configToValidate);
+
   return [config as ChartcuterieConfig, error] as const;
 }
 
