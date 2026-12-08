@@ -17,6 +17,11 @@ const renderType = Joi.object({
   getOption: Joi.function()
     .description('Transforms a series into a valid Echarts option object')
     .required(),
+
+  devicePixelRatio: Joi.number()
+    .integer()
+    .min(1)
+    .description('How many image pixels to draw for each pixel of width and height'),
 });
 
 const renderConfigSchema = Joi.object().pattern(Joi.string(), renderType);

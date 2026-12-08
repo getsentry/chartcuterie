@@ -10,8 +10,8 @@ function fontFile(name: string) {
  * Make our fonts available in node-canvas
  */
 export function registerCanvasFonts() {
-  registerFont(fontFile('/rubik-regular.woff'), {family: 'Rubik', weight: 'normal'});
-  registerFont(fontFile('/rubik-medium.woff'), {family: 'Rubik', weight: 'medium'});
+  registerFont(fontFile('/rubik-regular.ttf'), {family: 'Rubik', weight: 'normal'});
+  registerFont(fontFile('/rubik-medium.ttf'), {family: 'Rubik', weight: '500'});
 }
 
 /**

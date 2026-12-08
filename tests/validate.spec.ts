@@ -12,6 +12,7 @@ describe('validate', () => {
         key: 'example',
         height: 100,
         width: 100,
+        devicePixelRatio: 2,
         getOption: (series: any) => ({series}),
       },
     },
@@ -28,6 +29,7 @@ describe('validate', () => {
         example: {
           height: '100',
           width: 100,
+          devicePixelRatio: 1.5,
           getOption: (series: any) => ({series}),
         },
       },

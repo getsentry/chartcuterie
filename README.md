@@ -63,6 +63,12 @@ const renderConfig = {
     width: 600,
 
     /**
+     * An optional value that tells the echart rendered how many pixels to draw for each pixel of height and width
+     * This value defaults to 1 and can be set to 2 for a higher resolution image that uses twice the number of pixels
+     */
+    devicePixelRatio: 2,
+
+    /**
      * This function is used to transform the `data` passed in your rendering
      * data JSON into a valid `EChart.Option`.
      */
