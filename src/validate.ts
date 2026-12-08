@@ -1,8 +1,8 @@
 import Joi from 'joi';
-import {types} from 'node:util';
+import { types } from 'node:util';
 
-import {ConfigService} from './config';
-import {ChartcuterieConfig, RenderData} from './types';
+import { ConfigService } from './config';
+import { ChartcuterieConfig, RenderData } from './types';
 
 const renderType = Joi.object({
   key: Joi.string().description('The lookup key used by render requests').required(),
@@ -34,14 +34,14 @@ const configSchema = Joi.object({
 });
 
 /**
- * Since renderConfig is a Map, we must convert it to a plan JS object for validation
+ * Since renderConfig is a Map, we must convert it to a plain JS object for validation
  */
 function convertRenderConfigToObject(config: any) {
   if (!types.isMap(config?.renderConfig)) {
     return config;
   }
 
-  return {...config, renderConfig: Object.fromEntries(config.renderConfig)};
+  return { ...config, renderConfig: Object.fromEntries(config.renderConfig) };
 }
 
 /**
@@ -50,7 +50,7 @@ function convertRenderConfigToObject(config: any) {
 export function validateConfig(config: any) {
   const configToValidate = convertRenderConfigToObject(config);
 
-  const {error} = configSchema.validate(configToValidate);
+  const { error } = configSchema.validate(configToValidate);
 
   return [config as ChartcuterieConfig, error] as const;
 }
@@ -74,6 +74,6 @@ export function validateRenderData(config: ConfigService, data: any) {
     data: Joi.any(),
   });
 
-  const {error} = renderDataSchema.validate(data);
+  const { error } = renderDataSchema.validate(data);
   return [data as RenderData, error] as const;
 }
