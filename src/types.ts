@@ -23,7 +23,7 @@ export type RenderDescriptor<D extends string = string> = {
   width: number;
   /**
    * An optional value that tells the echart rendered how many pixels to draw for each pixel of height and width
-   * This value defaults to 1 and can be set to 2 for a higher resolution image that uses twice the number of pixels
+   * This value defaults to 1 and can be set to 2 for a higher resolution image that uses twice the number of pixels in each dimension
    */
   devicePixelRatio?: number;
 };

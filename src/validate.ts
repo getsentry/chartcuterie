@@ -1,4 +1,5 @@
 import Joi from 'joi';
+import {types} from 'node:util';
 
 import {ConfigService} from './config';
 import {ChartcuterieConfig, RenderData} from './types';
@@ -33,10 +34,24 @@ const configSchema = Joi.object({
 });
 
 /**
+ * Since renderConfig is a Map, we must convert it to a plan JS object for validation
+ */
+function convertRenderConfigToObject(config: any) {
+  if (!types.isMap(config?.renderConfig)) {
+    return config;
+  }
+
+  return {...config, renderConfig: Object.fromEntries(config.renderConfig)};
+}
+
+/**
  * Validate a style config object
  */
 export function validateConfig(config: any) {
-  const {error} = configSchema.validate(config);
+  const configToValidate = convertRenderConfigToObject(config);
+
+  const {error} = configSchema.validate(configToValidate);
+
   return [config as ChartcuterieConfig, error] as const;
 }
 

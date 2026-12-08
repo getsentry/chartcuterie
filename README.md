@@ -46,39 +46,39 @@ A simple configuration module might look like this:
 ```tsx
 import world from 'echarts/map/json/world.json';
 
-const renderConfig = {
+/**
+ * The render config must be a Map. Each key in the Map represents a rendering
+ * style configuration. When passing your render data to chartcuterie you'll
+ * use this key to indicate what rendering config to use to produce your chart.
+ */
+const renderConfig = new Map();
+
+renderConfig.set('myStyle:example', {
+  key: 'myStyle:example',
+
   /**
-   * Each key in the configuration objects represents a rendering style
-   * configurtion. When passing your render data to chartcuterie you'll use
-   * this key to indicate what rendering config to use to produce your chart.
+   * The height and width of the produced image is specified as part of the
+   * render configuration.
    */
-  'myStyle:example': {
-    key: 'myStyle:example',
+  height: 200,
+  width: 600,
 
-    /**
-     * The height and width of the produced image is specified as part of the
-     * render configuration.
-     */
-    height: 200,
-    width: 600,
+  /**
+   * An optional value that tells the echart rendered how many pixels to draw for each pixel of height and width
+   * This value defaults to 1 and can be set to 2 for a higher resolution image that uses twice the number of pixels
+   */
+  devicePixelRatio: 2,
 
-    /**
-     * An optional value that tells the echart rendered how many pixels to draw for each pixel of height and width
-     * This value defaults to 1 and can be set to 2 for a higher resolution image that uses twice the number of pixels
-     */
-    devicePixelRatio: 2,
-
-    /**
-     * This function is used to transform the `data` passed in your rendering
-     * data JSON into a valid `EChart.Option`.
-     */
-    getOption: data => {
-      return {series: data};
-    },
+  /**
+   * This function is used to transform the `data` passed in your rendering
+   * data JSON into a valid `EChart.Option`.
+   */
+  getOption: data => {
+    return {series: data};
   },
+});
 
-  // More rendering styles specified in this object.
-}
+// More rendering styles are added with renderConfig.set.
 
 const config = {
   renderConfig,
