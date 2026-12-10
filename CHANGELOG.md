@@ -1,5 +1,25 @@
 # Changelong 
 
+## 0.16.0
+
+### New Features ✨
+
+- Add device pixel ratio and fix Rubik font by @RudraPatel2003 in [#278](https://github.com/getsentry/chartcuterie/pull/278)
+
+### Internal Changes 🔧
+
+#### Deps
+
+- Bump cross-spawn from 7.0.6 to 7.1.2 by @dependabot in [#277](https://github.com/getsentry/chartcuterie/pull/277)
+- Bump js-yaml from 3.14.2 to 3.15.2 by @dependabot in [#276](https://github.com/getsentry/chartcuterie/pull/276)
+- Bump joi from 17.13.8 to 17.13.9 by @dependabot in [#272](https://github.com/getsentry/chartcuterie/pull/272)
+- Bump qs from 6.16.0 to 6.17.1 by @dependabot in [#271](https://github.com/getsentry/chartcuterie/pull/271)
+- Bump Sentry JavaScript SDK to 11.25.0 by @sentry-junior in [#279](https://github.com/getsentry/chartcuterie/pull/279)
+
+#### Other
+
+- (gocd) Deploy every region through ArgoCD only by @tnt-sentry in [#275](https://github.com/getsentry/chartcuterie/pull/275)
+
 ## 0.15.5
 
 ### Bug Fixes 🐛
