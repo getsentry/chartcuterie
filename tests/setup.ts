@@ -4,7 +4,7 @@ import {registerConsoleLogger} from 'app/logging';
 
 const toMatchImageSnapshot = configureToMatchImageSnapshot({
   /**
-   * This is a relatively high threshold, but becuase we run tests on MacOS and
+   * This is a relatively high threshold, but because we run tests on MacOS and
    * Ubuntu, the font rendering in Cario is slightly different, so this tries
    * to account for that.
    */

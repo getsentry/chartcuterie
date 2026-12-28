@@ -29,7 +29,7 @@ async function loadViaHttp(url: string, ac?: AbortController) {
 }
 
 /**
- * Loads a config file by using the vm module to execute the file cotnents as a
+ * Loads a config file by using the vm module to execute the file contents as a
  * string.
  */
 function evalConfigFile(configJavascript: string) {

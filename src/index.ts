@@ -32,13 +32,13 @@ yargs(process.argv.slice(2))
     type: 'string',
   })
   .option('loglevel', {
-    desc: 'Specify the minum log level',
+    desc: 'Specify the minimum log level',
     choices: ['debug', 'info', 'warn', 'error'],
     default: 'info',
   })
   .demandOption(
     'config',
-    'You must provided a file/url to load the chart rendering config'
+    'You must provide a file/url to load the chart rendering config'
   )
   .command(
     'server [port]',

@@ -44,7 +44,7 @@ describe('renderStream', () => {
       },
     };
 
-    // Force readfile to read exaple render data
+    // Force readfile to read example render data
     const data = Buffer.from(JSON.stringify(renderData));
     const mockReadFile = (_fd: any, _opts: any, callback: any) => callback(null, data);
     jest.spyOn(fs, 'readFile').mockImplementation(mockReadFile as typeof fs.readFile);
