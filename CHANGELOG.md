@@ -1,5 +1,19 @@
 # Changelong 
 
+## 0.16.1
+
+### Bug Fixes 🐛
+
+- (deps) Bump Node to 24.24.0 for December 2026 security release by @sentry-junior in [#281](https://github.com/getsentry/chartcuterie/pull/281)
+
+### Internal Changes 🔧
+
+#### Deps
+
+- Bump Sentry JavaScript SDK to 11.30.0 by @sentry-junior in [#285](https://github.com/getsentry/chartcuterie/pull/285)
+- Bump Sentry JavaScript SDK to 11.29.0 by @sentry-junior in [#282](https://github.com/getsentry/chartcuterie/pull/282)
+- Bump Sentry JavaScript SDK to 11.27.0 by @sentry-junior in [#280](https://github.com/getsentry/chartcuterie/pull/280)
+
 ## 0.16.0
 
 ### New Features ✨
